@@ -4,10 +4,6 @@
 
 如果你是实习生、应届生或刚毕业不久，HTML 和 CSS 知识一定要认真准备，大厂必考。
 
-::: tip
-如有疑问，可免费 [加群](/docs/services/group.md) 讨论咨询，也可参与 [1v1 面试咨询服务](/docs/services/1v1.md)， 专业、系统、高效、全流程 准备前端面试
-:::
-
 ## DOCTYPE 是什么，都有哪些属性？
 
 参考答案
@@ -62,14 +58,14 @@ HTML 中的 `<meta>` 标签用于提供页面的**元信息**，这些信息不�
   name="keywords"
   content="前端, 面试, 前端面试, 面试题, 刷题, 面试流程, 前端面试流程, 面试准备, 简历, 前端简历, Javascript, Typescript, React, Vue, webpack, vite, HTTP, 算法"
 />
-<meta name="description" content="面试派，双越老师整理的前端面试真实流程，大厂面试规范，开源免费" />
+<meta name="description" content="面试宝典，新之助整理的前端面试真实流程，大厂面试规范，完全免费" />
 <meta name="robots" content="index, follow" />
 ```
 
 4. 作者信息。提供网页作者信息。
 
 ```html
-<meta name="author" content="双越老师" />
+<meta name="author" content="新之助" />
 ```
 
 :::

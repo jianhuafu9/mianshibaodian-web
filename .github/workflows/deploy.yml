@@ -1,0 +1,66 @@
+name: Deploy website
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        env:
+          HUSKY: 0
+
+      - name: Build website
+        run: pnpm docs:build
+
+      - name: Configure deployment key
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "DEPLOY_SSH_KEY is not configured" >&2
+            exit 1
+          fi
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          printf '%s\n' '47.119.114.26 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGAKo+AblV6E1ciYyLI5A0zY7WBEF+j7l53HIEdddr2+' > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+      - name: Deploy website
+        run: |
+          rsync -az --delete --delay-updates \
+            .vitepress/dist/ \
+            deploy@47.119.114.26:/opt/1panel/www/sites/mianshibaodian/index/dist/
+
+      - name: Verify deployment
+        run: |
+          curl --fail --silent --show-error \
+            --retry 5 --retry-delay 2 --max-time 15 \
+            https://interview.zhuxiaofu.cn/ > /dev/null

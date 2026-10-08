@@ -119,12 +119,8 @@ Fiber 是 React 16+ 的**核心算法重写**，本质是**基于链表的增量
 const fiberNode = {
   tag: FunctionComponent, // 组件类型
   stateNode: ComponentFunc, // 组件实例或 DOM 节点
-  memoizedState: {
-    /* Hooks 链表 */
-  },
-  pendingProps: {
-    /* 待处理 props */
-  },
+  memoizedState: {/* Hooks 链表 */},
+  pendingProps: {/* 待处理 props */},
   lanes: Lanes.HighPriority, // 任务优先级
   child: nextFiber, // 子节点
   sibling: null, // 兄弟节点

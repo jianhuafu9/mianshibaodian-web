@@ -1043,13 +1043,14 @@ this.$store.dispatch('asyncIncrement', 5)
 ```
 
 **总结：**
-| 特性 | Mutation | Action |
-| --- | --- | --- |
-| 是否同步 | ✅ 同步 | ⏳ 异步（也可以处理同步） |
-| 是否直接修改 state | ✅ 直接修改 | ❌ 通过调用 mutation 修改 |
-| 调用方式 | `commit('mutationName')` | `dispatch('actionName')` |
-| 适用场景 | 简单的状态修改 | 异步操作（如 API 调用） |
-| 调试支持 | 完全支持，易于追踪 | 依赖于 mutation 的日志 |
+
+| 特性               | Mutation                 | Action                    |
+| ------------------ | ------------------------ | ------------------------- |
+| 是否同步           | ✅ 同步                  | ⏳ 异步（也可以处理同步） |
+| 是否直接修改 state | ✅ 直接修改              | ❌ 通过调用 mutation 修改 |
+| 调用方式           | `commit('mutationName')` | `dispatch('actionName')`  |
+| 适用场景           | 简单的状态修改           | 异步操作（如 API 调用）   |
+| 调试支持           | 完全支持，易于追踪       | 依赖于 mutation 的日志    |
 
 ::: tip ⚠️ 为什么要有这样的区分？
 
